@@ -32,6 +32,8 @@ struct SignedInView: View {
                     creatorInitial: creatorInitial,
                     close: workspace.showGroups
                 )
+            } else if let invitationJoin = workspace.invitationJoin {
+                InvitationJoinView(viewModel: invitationJoin, close: workspace.closeInvitationEntry)
             } else {
                 signedInHome
             }
@@ -67,14 +69,31 @@ struct SignedInView: View {
             .navigationTitle(Text(verbatim: "Ruuuto"))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(action: workspace.showGroupCreation) {
+                    Menu {
+                        Button(action: workspace.showGroupCreation) {
+                            Label {
+                                Text("groups.create.action.open", tableName: "Groups")
+                            } icon: {
+                                Image(systemName: "person.3")
+                            }
+                        }
+                        Button(action: workspace.showInvitationEntry) {
+                            Label {
+                                Text("invitations.join.action.open", tableName: "Invitations")
+                            } icon: {
+                                Image(systemName: "envelope.open")
+                            }
+                        }
+                        .accessibilityIdentifier("home.add.joinInvitation")
+                    } label: {
                         Label {
-                            Text("groups.create.action.open", tableName: "Groups")
+                            Text("groups.home.action.add", tableName: "Groups")
                         } icon: {
                             Image(systemName: "plus")
                         }
                     }
                     .disabled(workspace.isSigningOut)
+                    .accessibilityIdentifier("home.add")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {

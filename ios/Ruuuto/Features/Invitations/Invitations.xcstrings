@@ -1,0 +1,558 @@
+{
+  "sourceLanguage": "ja",
+  "strings": {
+    "invitations.action.back": {
+      "comment": "Returns from the invitation screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "戻る"
+          }
+        }
+      }
+    },
+    "invitations.confirm.action.edit": {
+      "comment": "Returns to the input to enter another invite.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter Another Invite"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別の招待を入力"
+          }
+        }
+      }
+    },
+    "invitations.confirm.action.join": {
+      "comment": "Joins the invited group.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参加する"
+          }
+        }
+      }
+    },
+    "invitations.confirm.action.open": {
+      "comment": "Opens the group the user already belongs to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Group"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グループを開く"
+          }
+        }
+      }
+    },
+    "invitations.confirm.action.retry": {
+      "comment": "Retries after a network failure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Again"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もう一度試す"
+          }
+        }
+      }
+    },
+    "invitations.confirm.already_member": {
+      "comment": "Shown when the user already belongs to the invited group.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’re already a member"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すでに参加しています"
+          }
+        }
+      }
+    },
+    "invitations.confirm.expired.message": {
+      "comment": "Message when the invite has expired (RC004).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask the person who invited you for a new invite."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待した人に新しい招待を頼んでください。"
+          }
+        }
+      }
+    },
+    "invitations.confirm.expired.title": {
+      "comment": "Title when the invite has expired (RC004).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This invite has expired"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待の期限が切れています"
+          }
+        }
+      }
+    },
+    "invitations.confirm.expires %@": {
+      "comment": "Expiry of the invite. The argument is a date and time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valid until %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@まで有効"
+          }
+        }
+      }
+    },
+    "invitations.confirm.invalid.message": {
+      "comment": "Message when the invite is invalid or revoked (RC003).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It may have been revoked, or the link or code is wrong. Ask for a new invite."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待が取り消されたか、リンクやコードが正しくありません。招待した人に新しい招待を頼んでください。"
+          }
+        }
+      }
+    },
+    "invitations.confirm.invalid.title": {
+      "comment": "Title when the invite is invalid or revoked (RC003).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This invite can’t be used"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この招待は使えません"
+          }
+        }
+      }
+    },
+    "invitations.confirm.join_failed": {
+      "comment": "Shown when joining failed for a network reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t join the group. Check your connection and try again."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参加できませんでした。通信状態を確かめて、もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "invitations.confirm.joining": {
+      "comment": "Accessibility label while joining.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joining"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参加しています"
+          }
+        }
+      }
+    },
+    "invitations.confirm.load_failed": {
+      "comment": "Shown when the invite could not be checked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t check the invite. Check your connection and try again."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待を確認できませんでした。通信状態を確かめて、もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "invitations.confirm.loading": {
+      "comment": "Shown while the invite is being checked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking the invite"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待を確認しています"
+          }
+        }
+      }
+    },
+    "invitations.confirm.members %lld": {
+      "comment": "Number of members in the invited group.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld member"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld members"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メンバー%lld人"
+          }
+        }
+      }
+    },
+    "invitations.confirm.question": {
+      "comment": "Shown above the group name before joining.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join this group?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参加しますか？"
+          }
+        }
+      }
+    },
+    "invitations.confirm.title": {
+      "comment": "Title of the invitation confirmation screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitation"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待"
+          }
+        }
+      }
+    },
+    "invitations.join.action.next": {
+      "comment": "Checks the invite and shows the group.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次へ"
+          }
+        }
+      }
+    },
+    "invitations.join.action.open": {
+      "comment": "Home + menu item that opens invitation entry.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join with Invite"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待を受ける"
+          }
+        }
+      }
+    },
+    "invitations.join.input.help": {
+      "comment": "Help under the invite field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste the invite link you received, or the code after “/invite/” in it."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "届いた招待リンク、またはリンクの「/invite/」より後ろの招待コードを貼り付けます。"
+          }
+        }
+      }
+    },
+    "invitations.join.input.help.code": {
+      "comment": "Help under the invite field when links cannot be read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste the code that comes after “/invite/” in the invite link."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待リンクの「/invite/」より後ろにある招待コードを貼り付けます。"
+          }
+        }
+      }
+    },
+    "invitations.join.input.label": {
+      "comment": "Label for the field that takes an invite link or code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite link or code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待リンクまたは招待コード"
+          }
+        }
+      }
+    },
+    "invitations.join.input.label.code": {
+      "comment": "Label for the field when only invite codes can be read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待コード"
+          }
+        }
+      }
+    },
+    "invitations.join.input.link_unavailable": {
+      "comment": "Shown when a link is pasted but this build has no invitation host.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite links can’t be read with this setup. Paste only the code after “/invite/”."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この設定では招待リンクを読み取れません。リンクの「/invite/」より後ろにある招待コードだけを貼り付けてください。"
+          }
+        }
+      }
+    },
+    "invitations.join.input.malformed": {
+      "comment": "Shown when the pasted text is not an invite link or code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This isn’t a Ruuuto invite link or code."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruuutoの招待リンクか招待コードの形式ではありません。"
+          }
+        }
+      }
+    },
+    "invitations.join.input.malformed.code": {
+      "comment": "Shown when the pasted text is not an invite code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This isn’t an invite code. Codes use only letters, numbers, “-”, “_”, and “.”."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待コードの形式ではありません。英数字と「-」「_」「.」だけを使います。"
+          }
+        }
+      }
+    },
+    "invitations.join.input.placeholder": {
+      "comment": "Placeholder for the invite link or code field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste a link or code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リンクかコードを貼り付け"
+          }
+        }
+      }
+    },
+    "invitations.join.input.placeholder.code": {
+      "comment": "Placeholder for the invite code field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste a code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを貼り付け"
+          }
+        }
+      }
+    },
+    "invitations.join.title": {
+      "comment": "Title of the invitation entry screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join with Invite"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待を受ける"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -9,6 +9,7 @@ final class SignedInWorkspace {
         case createGroup(id: UUID, model: CreateGroupViewModel)
         case editTopic(TopicEditorViewModel)
         case invitation
+        case joinInvitation(id: UUID, model: InvitationJoinViewModel)
         case inviteSharing
         case notifications
         case board(groupID: UUID)

@@ -75,7 +75,7 @@ struct InvitationLink: Equatable, Identifiable, Sendable {
         }
     }
 
-    private static func isAllowedToken(_ token: String) -> Bool {
+    static func isAllowedToken(_ token: String) -> Bool {
         token != "." && token != ".." && (1...512).contains(token.utf8.count)
             && token.utf8.allSatisfy {
                 (48...57).contains($0) || (65...90).contains($0) || (97...122).contains($0)
