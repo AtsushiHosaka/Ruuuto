@@ -180,6 +180,24 @@
           }
         }
       }
+    },
+    "groups.home.action.add": {
+      "comment": "Opens the home + menu for creating or joining a group.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

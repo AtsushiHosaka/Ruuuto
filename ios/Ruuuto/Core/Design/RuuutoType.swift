@@ -10,7 +10,14 @@ enum RuuutoType {
         return .custom(name, size: metrics(for: style).base, relativeTo: style)
     }
 
-    static func body(_ style: Font.TextStyle, dynamicTypeSize: DynamicTypeSize) -> Font {
+    /// - Parameter halfWidthPunctuation: Sets Japanese punctuation such as 、。「」 in half width
+    ///   (OpenType `halt`). Noto Sans JP draws them in a full-width box, which reads as an extra
+    ///   space after 、 and 。 in centered or short messages.
+    static func body(
+        _ style: Font.TextStyle,
+        dynamicTypeSize: DynamicTypeSize,
+        halfWidthPunctuation: Bool = false
+    ) -> Font {
         let name = "NotoSansJP-Thin"
         guard registered.contains(name) else { return .system(style) }
 
@@ -18,11 +25,21 @@ enum RuuutoType {
         let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(dynamicTypeSize))
         let size = UIFontMetrics(forTextStyle: text.category).scaledValue(for: text.base, compatibleWith: traits)
         let base = CTFontCreateWithName(name as CFString, size, nil)
-        let regular = CTFontDescriptorCreateCopyWithVariation(
+        var regular = CTFontDescriptorCreateCopyWithVariation(
             CTFontCopyFontDescriptor(base),
             NSNumber(value: 0x7767_6874), // OpenType weight axis, "wght"
             400
         )
+        if halfWidthPunctuation {
+            let halt: [CFString: Any] = [
+                kCTFontOpenTypeFeatureTag: "halt",
+                kCTFontOpenTypeFeatureValue: 1,
+            ]
+            regular = CTFontDescriptorCreateCopyWithAttributes(
+                regular,
+                [kCTFontFeatureSettingsAttribute: [halt]] as CFDictionary
+            )
+        }
         return Font(CTFontCreateWithFontDescriptor(regular, size, nil))
     }
 

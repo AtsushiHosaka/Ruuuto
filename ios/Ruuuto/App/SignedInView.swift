@@ -1,29 +1,59 @@
 import SwiftUI
 
 struct SignedInView: View {
+    @Environment(\.scenePhase) private var scenePhase
     @State private var workspace: SignedInWorkspace
     @State private var signOutError = false
 
-    init(session: SessionModel, userID: UUID) {
-        _workspace = State(initialValue: SignedInWorkspace(session: session, userID: userID))
+    @Binding var pendingInvitation: InvitationLink?
+
+    init(
+        session: SessionModel,
+        userID: UUID,
+        invitationOrigin: URL?,
+        pendingInvitation: Binding<InvitationLink?>,
+        notificationDelegate: NotificationAppDelegate
+    ) {
+        _pendingInvitation = pendingInvitation
+        _workspace = State(initialValue: SignedInWorkspace(
+            session: session,
+            userID: userID,
+            invitationOrigin: invitationOrigin,
+            notificationDelegate: notificationDelegate
+        ))
     }
 
     var body: some View {
+        @Bindable var workspace = workspace
         Group {
-            if workspace.destination == .createGroup, let groupCreation = workspace.groupCreation {
+            if let groupCreation = workspace.groupCreation {
                 CreateGroupView(
                     viewModel: groupCreation,
                     creatorInitial: creatorInitial,
                     close: workspace.showGroups
                 )
+            } else if let invitationJoin = workspace.invitationJoin {
+                InvitationJoinView(viewModel: invitationJoin, close: workspace.closeInvitationEntry)
             } else {
                 signedInHome
             }
         }
         .environment(workspace)
+        .onChange(of: pendingInvitation, initial: true) {
+            guard let pendingInvitation else { return }
+            workspace.receiveInvitation(pendingInvitation.url)
+            self.pendingInvitation = nil
+        }
+        .sheet(item: $workspace.sharedInvitation) { invitation in
+            SystemShareSheet(url: invitation.url)
+        }
         .task { await workspace.start() }
+        .task(id: scenePhase == .active ? workspace.notifications.pendingTap?.id : nil) {
+            guard scenePhase == .active else { return }
+            await workspace.openPendingNotification()
+        }
         .task(id: workspace.boardLoadRequestID) { [groupID = workspace.groups.selectedID] in
-            await workspace.currentBoard.selectGroup(groupID)
+            await workspace.loadSelectedBoard(groupID)
         }
         .alert(Text("auth.sign_out.failure.title", tableName: "Authentication"), isPresented: $signOutError) {
             Button(role: .cancel) {} label: {
@@ -39,14 +69,31 @@ struct SignedInView: View {
             .navigationTitle(Text(verbatim: "Ruuuto"))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(action: workspace.showGroupCreation) {
+                    Menu {
+                        Button(action: workspace.showGroupCreation) {
+                            Label {
+                                Text("groups.create.action.open", tableName: "Groups")
+                            } icon: {
+                                Image(systemName: "person.3")
+                            }
+                        }
+                        Button(action: workspace.showInvitationEntry) {
+                            Label {
+                                Text("invitations.join.action.open", tableName: "Invitations")
+                            } icon: {
+                                Image(systemName: "envelope.open")
+                            }
+                        }
+                        .accessibilityIdentifier("home.add.joinInvitation")
+                    } label: {
                         Label {
-                            Text("groups.create.action.open", tableName: "Groups")
+                            Text("groups.home.action.add", tableName: "Groups")
                         } icon: {
                             Image(systemName: "plus")
                         }
                     }
                     .disabled(workspace.isSigningOut)
+                    .accessibilityIdentifier("home.add")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
