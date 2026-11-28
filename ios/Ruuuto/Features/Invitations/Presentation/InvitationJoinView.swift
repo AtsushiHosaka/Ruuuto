@@ -114,13 +114,13 @@ private struct InvitationEntryContent: View {
                 } icon: {
                     Image(systemName: "exclamationmark.circle")
                 }
-                .font(RuuutoType.body(.footnote, dynamicTypeSize: dynamicTypeSize))
+                .font(RuuutoType.body(.footnote, dynamicTypeSize: dynamicTypeSize, halfWidthPunctuation: true))
                 .foregroundStyle(RuuutoPalette.ink)
                 .padding(.top, 10)
                 .accessibilityIdentifier("invitationJoin.inputError")
             } else {
                 Text(helpKey, tableName: "Invitations")
-                    .font(RuuutoType.body(.footnote, dynamicTypeSize: dynamicTypeSize))
+                    .font(RuuutoType.body(.footnote, dynamicTypeSize: dynamicTypeSize, halfWidthPunctuation: true))
                     .foregroundStyle(RuuutoPalette.sub)
                     .padding(.top, 10)
             }
@@ -137,7 +137,9 @@ private struct InvitationEntryContent: View {
             .padding(.top, 22)
             .accessibilityIdentifier("invitationJoin.paste")
 
-            PrimaryButton(isEnabled: viewModel.canSubmitInput, action: submit) {
+            // Stays tappable while the input looks empty: the tap can arrive before SwiftUI has
+            // re-rendered the button with the text just typed, and a disabled button drops it.
+            PrimaryButton(isEnabled: viewModel.canSubmitInput, isInteractive: true, action: submit) {
                 Text("invitations.join.action.next", tableName: "Invitations")
                 Image(systemName: "arrow.right")
             }
@@ -161,6 +163,8 @@ private struct InvitationEntryContent: View {
 
     private func errorKey(_ error: InvitationInput.Failure) -> LocalizedStringKey {
         switch error {
+        case .empty:
+            viewModel.acceptsLinks ? "invitations.join.input.empty" : "invitations.join.input.empty.code"
         case .malformed:
             viewModel.acceptsLinks ? "invitations.join.input.malformed" : "invitations.join.input.malformed.code"
         case .linkUnavailable:
@@ -169,7 +173,6 @@ private struct InvitationEntryContent: View {
     }
 
     private func submit() {
-        guard viewModel.canSubmitInput else { return }
         isFocused = false
         Task { await viewModel.submitInput() }
     }
@@ -188,7 +191,7 @@ private struct InvitationConfirmationContent: View {
             case .loading:
                 ProgressView {
                     Text("invitations.confirm.loading", tableName: "Invitations")
-                        .font(RuuutoType.body(.footnote, dynamicTypeSize: dynamicTypeSize))
+                        .font(RuuutoType.body(.footnote, dynamicTypeSize: dynamicTypeSize, halfWidthPunctuation: true))
                         .foregroundStyle(RuuutoPalette.sub)
                 }
                 .tint(RuuutoPalette.sub)
@@ -219,6 +222,7 @@ private struct InvitationConfirmationContent: View {
                     Image(systemName: "arrow.clockwise")
                     Text("invitations.confirm.action.retry", tableName: "Invitations")
                 }
+                .padding(.top, 23)
                 .accessibilityIdentifier("invitationJoin.retry")
             }
         }
@@ -228,9 +232,11 @@ private struct InvitationConfirmationContent: View {
     private func details(_ preview: InvitationPreview) -> some View {
         VStack(spacing: 0) {
             Postcards()
-            Text("invitations.confirm.question", tableName: "Invitations")
-                .font(RuuutoType.rounded(.subheadline))
-                .foregroundStyle(RuuutoPalette.sub)
+            if !preview.alreadyMember {
+                Text("invitations.confirm.question", tableName: "Invitations")
+                    .font(RuuutoType.rounded(.subheadline))
+                    .foregroundStyle(RuuutoPalette.sub)
+            }
             Text(verbatim: preview.name)
                 .font(RuuutoType.rounded(.title2))
                 .multilineTextAlignment(.center)
@@ -241,14 +247,14 @@ private struct InvitationConfirmationContent: View {
             MemberAvatars(members: preview.members, memberCount: preview.memberCount)
                 .padding(.top, 8)
             Text("invitations.confirm.members \(preview.memberCount)", tableName: "Invitations")
-                .font(RuuutoType.body(.footnote, dynamicTypeSize: dynamicTypeSize))
+                .font(RuuutoType.body(.footnote, dynamicTypeSize: dynamicTypeSize, halfWidthPunctuation: true))
                 .foregroundStyle(RuuutoPalette.sub)
                 .padding(.top, 6)
                 .accessibilityHidden(true)
             if let expiresAt = preview.expiresAt, !preview.alreadyMember {
                 Text("invitations.confirm.expires \(expiresAt.formatted(date: .abbreviated, time: .shortened))",
                      tableName: "Invitations")
-                    .font(RuuutoType.body(.caption, dynamicTypeSize: dynamicTypeSize))
+                    .font(RuuutoType.body(.caption, dynamicTypeSize: dynamicTypeSize, halfWidthPunctuation: true))
                     .foregroundStyle(RuuutoPalette.sub)
                     .padding(.top, 2)
             }
@@ -291,7 +297,7 @@ private struct InvitationConfirmationContent: View {
 
     private func feedback(_ key: LocalizedStringKey) -> some View {
         Text(key, tableName: "Invitations")
-            .font(RuuutoType.body(.footnote, dynamicTypeSize: dynamicTypeSize))
+            .font(RuuutoType.body(.footnote, dynamicTypeSize: dynamicTypeSize, halfWidthPunctuation: true))
             .foregroundStyle(RuuutoPalette.sub)
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
@@ -307,7 +313,7 @@ private struct InvitationConfirmationContent: View {
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
             Text(message, tableName: "Invitations")
-                .font(RuuutoType.body(.footnote, dynamicTypeSize: dynamicTypeSize))
+                .font(RuuutoType.body(.footnote, dynamicTypeSize: dynamicTypeSize, halfWidthPunctuation: true))
                 .foregroundStyle(RuuutoPalette.sub)
                 .multilineTextAlignment(.center)
                 .padding(.top, 8)
@@ -386,6 +392,8 @@ private struct Postcard: View {
 
 private struct PrimaryButton<Label: View>: View {
     let isEnabled: Bool
+    /// When true, the button takes taps even while it looks disabled.
+    var isInteractive = false
     let action: () -> Void
     @ViewBuilder let label: () -> Label
 
@@ -404,7 +412,7 @@ private struct PrimaryButton<Label: View>: View {
                 .contentShape(RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(.plain)
-        .disabled(!isEnabled)
+        .disabled(!isEnabled && !isInteractive)
     }
 }
 

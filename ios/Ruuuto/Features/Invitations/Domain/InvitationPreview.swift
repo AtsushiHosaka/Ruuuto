@@ -25,6 +25,8 @@ struct InvitationPreview: Equatable, Sendable {
 /// Reads an invitation token from text the user pasted: a full invitation link or the token alone.
 enum InvitationInput {
     enum Failure: Error, Equatable {
+        /// Nothing was entered.
+        case empty
         /// The text is neither an invitation link for the configured host nor a token.
         case malformed
         /// The text is a link, but this build has no invitation host to check it against.
@@ -33,7 +35,7 @@ enum InvitationInput {
 
     static func token(from text: String, origin: URL?) -> Result<String, Failure> {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return .failure(.malformed) }
+        guard !trimmed.isEmpty else { return .failure(.empty) }
 
         if trimmed.contains("://") || trimmed.lowercased().hasPrefix("http") {
             guard let origin = InvitationLink.allowedHTTPSOrigin(origin) else { return .failure(.linkUnavailable) }

@@ -302,7 +302,7 @@
       }
     },
     "invitations.confirm.question": {
-      "comment": "Shown above the group name before joining.",
+      "comment": "Shown above the group name before joining. Hidden when the user already belongs to the group.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -369,6 +369,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "招待を受ける"
+          }
+        }
+      }
+    },
+    "invitations.join.input.empty": {
+      "comment": "Shown when Next is tapped with no link or code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter an invite link or code."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待リンクか招待コードを入力してください。"
+          }
+        }
+      }
+    },
+    "invitations.join.input.empty.code": {
+      "comment": "Shown when Next is tapped with no code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter an invite code."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待コードを入力してください。"
           }
         }
       }

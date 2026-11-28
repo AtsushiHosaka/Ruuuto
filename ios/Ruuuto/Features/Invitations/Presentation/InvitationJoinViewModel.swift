@@ -59,7 +59,7 @@ final class InvitationJoinViewModel {
 
     /// Validates the input on the spot. A valid token moves on to the confirmation and loads the preview.
     func submitInput() async {
-        guard canSubmitInput else { return }
+        guard confirmation == nil else { return }
         switch InvitationInput.token(from: input, origin: origin) {
         case .failure(let failure):
             inputError = failure
