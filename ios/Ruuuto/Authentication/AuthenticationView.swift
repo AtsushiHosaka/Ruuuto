@@ -1,16 +1,12 @@
 import SwiftUI
 
 struct AuthenticationView: View {
-    @State private var session: SessionModel?
-    @State private var pendingInvitation: InvitationLink?
-    private let invitationOrigin: URL?
-    private let notificationDelegate: NotificationAppDelegate
+    /// `nil` when the app's configuration is missing or invalid.
+    let session: SessionModel?
+    let invitationOrigin: URL?
+    let notificationDelegate: NotificationAppDelegate
 
-    init(notificationDelegate: NotificationAppDelegate, configuration: AppConfiguration? = AppConfiguration()) {
-        self.notificationDelegate = notificationDelegate
-        _session = State(initialValue: configuration.map(SessionModel.init))
-        invitationOrigin = configuration?.invitationOrigin
-    }
+    @State private var pendingInvitation: InvitationLink?
 
     var body: some View {
         if let session {
