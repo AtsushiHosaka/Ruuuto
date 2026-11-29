@@ -34,6 +34,13 @@ struct SignedInView: View {
                 )
             } else if let invitationJoin = workspace.invitationJoin {
                 InvitationJoinView(viewModel: invitationJoin, close: workspace.closeInvitationEntry)
+            } else if let topicEditor = workspace.topicEditor {
+                TopicEditorView(
+                    viewModel: topicEditor,
+                    groupName: workspace.groups.groups.first { $0.id == topicEditor.board.groupID }?.name,
+                    save: workspace.saveTopic,
+                    close: workspace.closeTopicEditor
+                )
             } else {
                 signedInHome
             }
@@ -96,20 +103,48 @@ struct SignedInView: View {
                     .accessibilityIdentifier("home.add")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        Task {
-                            do {
-                                try await workspace.signOut()
-                            } catch {
-                                signOutError = true
+                    Menu {
+                        // Moves to the board once the board screen exists (PR #47).
+                        if workspace.canEditTopic {
+                            Button(action: workspace.showTopicEditor) {
+                                Label {
+                                    Text("boards.topic_editor.title", tableName: "Boards")
+                                } icon: {
+                                    Image(systemName: "pencil")
+                                }
+                            }
+                            .accessibilityIdentifier("home.menu.editTopic")
+                            Divider()
+                        }
+                        Button(action: signOut) {
+                            Label {
+                                Text("auth.action.sign_out", tableName: "Authentication")
+                            } icon: {
+                                Image(systemName: "rectangle.portrait.and.arrow.right")
                             }
                         }
+                        .accessibilityIdentifier("home.menu.signOut")
                     } label: {
-                        Text("auth.action.sign_out", tableName: "Authentication")
+                        Label {
+                            Text("boards.home.action.menu", tableName: "Boards")
+                        } icon: {
+                            Image(systemName: "ellipsis.circle")
+                        }
                     }
+                    .accessibilityIdentifier("home.menu")
                     .disabled(workspace.isSigningOut)
                 }
             }
+    }
+
+    private func signOut() {
+        Task {
+            do {
+                try await workspace.signOut()
+            } catch {
+                signOutError = true
+            }
+        }
     }
 
     private var creatorInitial: String? {

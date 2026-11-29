@@ -1,0 +1,186 @@
+{
+  "sourceLanguage": "ja",
+  "strings": {
+    "boards.home.action.menu": {
+      "comment": "Accessibility label of the trailing menu on the home screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メニュー"
+          }
+        }
+      }
+    },
+    "boards.topic_editor.action.back": {
+      "comment": "Leaves the topic editor.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "戻る"
+          }
+        }
+      }
+    },
+    "boards.topic_editor.action.retry": {
+      "comment": "Saves the topic again after a failure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Again"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もう一度保存"
+          }
+        }
+      }
+    },
+    "boards.topic_editor.action.save": {
+      "comment": "Saves the topic from the top bar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        }
+      }
+    },
+    "boards.topic_editor.deadline %@": {
+      "comment": "Accessibility label of the board deadline. The argument is a date and time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deadline: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "締切 %@"
+          }
+        }
+      }
+    },
+    "boards.topic_editor.hint.empty": {
+      "comment": "Shown when Save is tapped with an empty topic.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a prompt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お題を入力してください。"
+          }
+        }
+      }
+    },
+    "boards.topic_editor.hint.unchanged": {
+      "comment": "Shown when Save is tapped without changing the topic.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You haven’t changed the prompt yet."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お題がまだ変わっていません。"
+          }
+        }
+      }
+    },
+    "boards.topic_editor.saving": {
+      "comment": "Accessibility label while the topic is being saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存中"
+          }
+        }
+      }
+    },
+    "boards.topic_editor.title": {
+      "comment": "Title of the topic editor and its entry in the home menu.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change Prompt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お題を変更"
+          }
+        }
+      }
+    },
+    "boards.topic_editor.topic.label": {
+      "comment": "Label of the topic field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お題"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
