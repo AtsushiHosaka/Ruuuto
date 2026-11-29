@@ -41,6 +41,11 @@ struct SignedInView: View {
                     save: workspace.saveTopic,
                     close: workspace.closeTopicEditor
                 )
+            } else if case .notifications = workspace.destination {
+                NotificationSettingsView(
+                    viewModel: workspace.notifications,
+                    close: workspace.closeNotificationSettings
+                )
             } else {
                 signedInHome
             }
@@ -114,8 +119,16 @@ struct SignedInView: View {
                                 }
                             }
                             .accessibilityIdentifier("home.menu.editTopic")
-                            Divider()
                         }
+                        Button(action: workspace.showNotificationSettings) {
+                            Label {
+                                Text("notifications.settings.title", tableName: "Notifications")
+                            } icon: {
+                                Image(systemName: "bell")
+                            }
+                        }
+                        .accessibilityIdentifier("home.menu.notifications")
+                        Divider()
                         Button(action: signOut) {
                             Label {
                                 Text("auth.action.sign_out", tableName: "Authentication")
