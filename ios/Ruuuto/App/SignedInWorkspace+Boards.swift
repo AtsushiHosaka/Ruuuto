@@ -19,10 +19,18 @@ extension SignedInWorkspace {
         navigate(to: .createGroup(id: creationID, model: model))
     }
 
-    func showTopicEditor() {
+    /// Whether `showTopicEditor()` would open the editor now.
+    var canEditTopic: Bool { editableBoard != nil }
+
+    private var editableBoard: CurrentBoard? {
         guard isCurrentSession,
               case let .board(groupID) = destination,
-              case let .loaded(board) = currentBoard.state(for: groupID) else { return }
+              case let .loaded(board) = currentBoard.state(for: groupID) else { return nil }
+        return board
+    }
+
+    func showTopicEditor() {
+        guard let board = editableBoard else { return }
 
         let client = session.client
         let editor = TopicEditorViewModel(
